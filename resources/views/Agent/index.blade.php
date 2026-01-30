@@ -531,7 +531,19 @@ p, span, small {
 
 
    </style>
-   
+@if(isset($notice) && $notice)
+<div class="dashboard-notice-wrap">
+    <div class="dashboard-notice-marquee">
+        <span>🔔 {{ $notice->message }}</span>
+    </div>
+</div>
+@endif
+
+
+
+
+
+
     <!--start page wrapper -->
     <div class="page-wrapper">
         <div class="page-content">

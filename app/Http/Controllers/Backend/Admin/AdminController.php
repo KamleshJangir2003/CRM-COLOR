@@ -97,10 +97,12 @@ class AdminController extends Controller
 
     // New notice save
     DB::table('notices')->insert([
-        'message' => $request->message,
-        'status' => 1,
-        'created_at' => now()
-    ]);
+    'message' => $request->message,
+    'status' => 1,
+    'created_at' => now(),
+    'expires_at' => now()->addDays(7)   // 👈 7 din baad auto expire
+]);
+
 
     return redirect()->back()->with('success', 'Agent notice updated successfully!');
 }

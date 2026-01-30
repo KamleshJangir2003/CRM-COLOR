@@ -7,7 +7,7 @@
 
         <div class="card">
             <div class="card-header">
-                <h5 class="mb-0">📢 Agent Notice / Patti Control</h5>
+                <h5 class="mb-0">📢 Agent Notice</h5>
             </div>
 
             <div class="card-body">
@@ -25,14 +25,14 @@
 
                     <div class="mb-3">
                         <label class="form-label fw-bold">
-                            Notice Message (Agent Patti)
+                            Notice Message
                         </label>
 
                         <textarea
                             name="message"
                             rows="4"
                             class="form-control"
-                            placeholder="Yahan agent ke liye notice likhe..."
+                            placeholder="Text Message to be shown to Agents"
                             required
                         ></textarea>
                     </div>

@@ -229,9 +229,12 @@
                                   <i class="ti-fullscreen"></i>
                               </a>
                           </li>
-        <a href="{{ route('admin.notice') }}" class="waves-effect waves-light">
-    <i class="ti-bell"></i>
-</a>
+    <li class="notice-center">
+    <a href="{{ route('admin.notice') }}" class="waves-effect waves-light">
+        <i class="ti-bell"></i>
+    </a>
+</li>
+
 
 
                       </ul>

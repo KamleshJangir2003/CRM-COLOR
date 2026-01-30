@@ -19,6 +19,17 @@ class dashboard_agentcontroller extends Controller
 {
 	public function agent_dashboard(Request $req)
 {     
+    // 🔔 AGENT NOTICE (Admin se aaya hua)
+$notice = DB::table('notices')
+    ->where('status', 1)
+    ->where(function ($q) {
+        $q->whereNull('expires_at')
+          ->orWhere('expires_at', '>', now());
+    })
+    ->latest()
+    ->first();
+
+
     $timeZone = 'America/New_York';
     $currentDate = Carbon::now($timeZone);
     $date = $currentDate->format('Y-m-d');
@@ -203,6 +214,7 @@ foreach ($teamAgents as $id => $name) {
 
 
     return view('Agent/index', compact(
+         'notice',
         'intrested_call',
         'pipeline_call',
         'total_forms',
