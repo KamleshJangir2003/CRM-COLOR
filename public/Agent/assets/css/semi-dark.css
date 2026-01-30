@@ -1,79 +1,207 @@
+/* =====================================================
+ 🌌 SUPER ADMIN – DARK GLASS HEADER + SIDEBAR
+===================================================== */
+
+/* ======================
+ 🔵 SIDEBAR WRAPPER
+====================== */
 html.semi-dark .sidebar-wrapper {
-	background-color: #12181a;
-	border-right: 1px solid #e4e4e400;
-	box-shadow: 0 0.1rem 0.7rem rgb(0 0 0 / 32%) !important;
+  background: linear-gradient(
+    180deg,
+    #0b1020,
+    #0f172a,
+    #020617
+  );
+  border-right: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 30px 90px rgba(0,0,0,.7);
 }
+
+/* ======================
+ 🔷 SIDEBAR HEADER
+====================== */
 html.semi-dark .sidebar-wrapper .sidebar-header {
-	background-color: #12181a;
-	border-right: 1px solid #e4e4e400;
-	border-bottom: 1px solid rgb(255 255 255 / 15%)
+  background: transparent;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
 }
-html.semi-dark .sidebar-wrapper .sidebar-header .logo-text {
-	color: #e7e9ec
-}
+
+html.semi-dark .sidebar-wrapper .sidebar-header .logo-text,
 html.semi-dark .sidebar-wrapper .sidebar-header .toggle-icon {
-	color: #e7e9ec
+  color: #f9fafb;
 }
+
+/* ======================
+ 📂 SIDEBAR MENU LINKS
+====================== */
 html.semi-dark .sidebar-wrapper .metismenu a {
-	color: #9ea4aa
+  color: #9ca3af;
+  border-radius: 12px;
+  transition: .3s ease;
 }
-html.semi-dark .sidebar-wrapper .metismenu .mm-active>a, html.semi-dark .sidebar-wrapper .metismenu a:active, html.semi-dark .sidebar-wrapper .metismenu a:focus, html.semi-dark .sidebar-wrapper .metismenu a:hover {
-	color: #fff;
-	text-decoration: none;
-	background: rgb(255 255 255 / 12%)
+
+html.semi-dark .sidebar-wrapper .metismenu a:hover,
+html.semi-dark .sidebar-wrapper .metismenu .mm-active > a {
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    rgba(99,102,241,.35),
+    rgba(168,85,247,.25)
+  );
+  box-shadow: 0 0 20px rgba(99,102,241,.35);
 }
+
 html.semi-dark .sidebar-wrapper .metismenu ul {
-	border: 1px solid #ffffff00;
-	background: rgb(255 255 255 / 0%)
+  background: transparent;
+  border: none;
 }
+
+/* ======================
+ 🧊 SIDEBAR SCROLLBAR
+====================== */
 html.semi-dark .simplebar-scrollbar:before {
-	background: rgba(255, 255, 255, .4)
-}
-html.semi-dark .logo-icon {
-	filter: invert(1) grayscale(100%) brightness(200%)
-}
-html.ColorLessIcons .sidebar-wrapper .metismenu .icon-color-1, html.ColorLessIcons .sidebar-wrapper .metismenu .icon-color-10, html.ColorLessIcons .sidebar-wrapper .metismenu .icon-color-11, html.ColorLessIcons .sidebar-wrapper .metismenu .icon-color-12, html.ColorLessIcons .sidebar-wrapper .metismenu .icon-color-2, html.ColorLessIcons .sidebar-wrapper .metismenu .icon-color-3, html.ColorLessIcons .sidebar-wrapper .metismenu .icon-color-4, html.ColorLessIcons .sidebar-wrapper .metismenu .icon-color-5, html.ColorLessIcons .sidebar-wrapper .metismenu .icon-color-6, html.ColorLessIcons .sidebar-wrapper .metismenu .icon-color-7, html.ColorLessIcons .sidebar-wrapper .metismenu .icon-color-8, html.ColorLessIcons .sidebar-wrapper .metismenu .icon-color-9 {
-	color: inherit
+  background: rgba(255,255,255,.35);
 }
 
+/* ======================
+ 🌌 TOP HEADER / TOPBAR
+====================== */
+.topbar {
+  background: linear-gradient(
+    90deg,
+    #0b1020,
+    #1e1b4b,
+    #312e81
+  ) !important;
 
+  border-bottom: 1px solid rgba(255,255,255,.15);
+  box-shadow: 0 20px 60px rgba(0,0,0,.6);
+}
 
+/* ======================
+ 🔍 SEARCH BAR (HEADER)
+====================== */
+.topbar .search-control {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.18);
+  color: #f9fafb;
+}
 
-html.minimal-theme .topbar {
-	background: #f7f7ff;
-	border-bottom: 1px solid #dee2e6;
-	box-shadow: none!important
+.topbar .search-control::placeholder {
+  color: #9ca3af;
 }
-html.minimal-theme .sidebar-wrapper .metismenu ul {
-	background: #f7f7ff;
-	border-bottom: 1px solid #dee2e6;
-	box-shadow: none!important
+
+/* ======================
+ 👤 HEADER ICONS & USER
+====================== */
+.topbar .nav-link,
+.topbar i {
+  color: #e5e7eb;
+  transition: .3s ease;
 }
-html.minimal-theme .topbar .search-control {
-	background-color: #f7f7ff;
-	border: 1px solid #dee2e6
+
+.topbar .nav-link:hover,
+.topbar i:hover {
+  color: #93c5fd;
 }
-html.minimal-theme .topbar .user-box {
-	border-left: 1px solid #dee2e6
-}
-html.minimal-theme .sidebar-wrapper {
-	background: #f7f7ff;
-	border-right: 1px solid #dee2e6;
-	box-shadow: none!important
-}
+
+/* ======================
+ ❌ DISABLE MINIMAL THEME
+====================== */
+html.minimal-theme .topbar,
+html.minimal-theme .sidebar-wrapper,
 html.minimal-theme .sidebar-header {
-	background: #f7f7ff;
-	border-bottom: 1px solid #dee2e6;
-	background-clip: padding-box;
-	border-right: 1px solid #dee2e6;
+  background: unset !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+/* =====================================================
+ 🔥 SUPER TEMPLATE HEADER – FORCE OVERRIDE
+===================================================== */
+
+/* ---- HEADER / TOPBAR BACKGROUND ---- */
+.topbar,
+.header,
+.navbar,
+.navbar-header,
+.navbar-expand,
+.navbar-expand-lg {
+  background: linear-gradient(
+    90deg,
+    #0b1020,
+    #1e1b4b,
+    #312e81
+  ) !important;
+
+  border-bottom: 1px solid rgba(255,255,255,0.15) !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,.65) !important;
 }
 
-html.minimal-theme .page-footer{
-	background: #f7f7ff;
+/* ---- REMOVE CYAN / BLUE THEMES ---- */
+.bg-primary,
+.bg-info,
+.bg-success,
+.bg-warning,
+.bg-danger,
+.header.bg-primary,
+.topbar.bg-primary {
+  background: linear-gradient(
+    90deg,
+    #0b1020,
+    #1e1b4b,
+    #312e81
+  ) !important;
 }
 
-@media screen and (min-width:1025px) {
-	html.minimal-theme .wrapper.toggled.sidebar-hovered .sidebar-wrapper {
-		box-shadow: 0 .3rem .8rem rgba(0, 0, 0, .12)!important
-	}
+/* ---- HEADER TEXT & MENU ---- */
+.topbar a,
+.topbar span,
+.topbar .nav-link,
+.topbar .menu-title,
+.topbar .breadcrumb-item,
+.topbar .breadcrumb-item a {
+  color: #e5e7eb !important;
+  font-weight: 500;
+}
+
+/* Active breadcrumb */
+.topbar .breadcrumb-item.active {
+  color: #f9fafb !important;
+}
+
+/* ---- SEARCH BAR ---- */
+.topbar .search-control,
+.topbar input[type="search"] {
+  background: rgba(255,255,255,.08) !important;
+  border: 1px solid rgba(255,255,255,.18) !important;
+  color: #f9fafb !important;
+}
+
+.topbar input::placeholder {
+  color: #9ca3af !important;
+}
+
+/* ---- HEADER ICONS ---- */
+.topbar i,
+.topbar svg {
+  color: #e5e7eb !important;
+  transition: .3s ease;
+}
+
+.topbar i:hover,
+.topbar svg:hover {
+  color: #93c5fd !important;
+}
+
+/* ---- USER PROFILE ---- */
+.topbar .user-name,
+.topbar .profile-name {
+  color: #f9fafb !important;
+}
+
+/* ---- BUTTONS IN HEADER (if any) ---- */
+.topbar .btn,
+.topbar button {
+  background: linear-gradient(135deg,#6366f1,#8b5cf6);
+  border: none;
+  color: #fff;
+ 
 }

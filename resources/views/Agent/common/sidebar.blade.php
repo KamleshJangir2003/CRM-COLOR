@@ -23,30 +23,34 @@
                 <ul class="metismenu" id="menu">
                 <li>
                     <a href="{{ route('agent_dashboard') }}">
-                        <div class="parent-icon"><i class='bx bx-home-alt'></i>
+                        <div class="parent-icon"><i class="lni lni-bolt-alt"></i>
+
+
                         </div>
-                        <div class="menu-title">Dashboard</div>
+                        <div class="menu-title">Workspace</div>
                     </a>
                 </li>
                 <li>
                     <a href="{{ route('agent_incoming_leads') }}">
-                        <div class="parent-icon"><i class="lni lni-target"></i>
-                        </div>
-                        <div class="menu-title">Incoming leads</div>
-                    </a>
+    <div class="parent-icon">
+       <i class="lni lni-pointer"></i> 
+    </div>
+    <div class="menu-title">Inbox+</div>
+</a>
+
                 </li>
 
                 <li class="more-menu">
                     <a href="javascript:;" class="has-arrow">
-                        <div class="parent-icon"><i class="lni lni-database"></i>
+                        <div class="parent-icon"><i class="lni lni-bulb"></i>
                         </div>
-                        <div class="menu-title">Leads</div>
+                        <div class="menu-title">Opportunities</div>
                     </a>
                     <ul>
                        <li>
     <a href="{{ route('agent_intersted_data') }}">
         <i class='bx bx-radio-circle'></i>
-        Verified Forms
+        Interested +
 
         @if(($verifiedNotificationCount ?? 0) > 0)
             <span class="badge bg-danger ms-auto">
@@ -59,7 +63,7 @@
 <li>
     <a href="{{ route('agent_pipeline_data') }}">
         <i class='bx bx-radio-circle'></i>
-        Pipeline
+        Pipeline +
 
         @if(($pipelineNotificationCount ?? 0) > 0)
             <span class="badge bg-warning text-dark ms-auto">
@@ -72,7 +76,7 @@
         <li>
     <a href="{{ route('agent.leads', ['loss_runs' => 'yes']) }}" class="position-relative">
         <i class='bx bx-radio-circle'></i>
-        Loss Runs Required
+        Loss Runs Collection +
 
         @if(isset($lossRunsCount) && $lossRunsCount > 0)
             <span class="badge bg-danger position-absolute top-0 start-100 translate-middle">
@@ -83,7 +87,7 @@
 </li>
 
    <a href="{{ route('agent.live.transfer.index') }}">
-      <i class='bx bx-radio-circle'></i> Live Transfer Failed Form
+      <i class='bx bx-radio-circle'></i> Live Handoff +
    </a>
 </li>
 
@@ -123,6 +127,7 @@
 
 
 </style>
+
                         <!-- <li> <a href="{{ route('agent_search_leads') }}"><i class='bx bx-radio-circle'></i>Search Leads</a>
                         </li> -->
                         <!-- <li> <a href="{{ route('show_email_inrsted') }}"><i class='bx bx-radio-circle'></i>Email Verified
@@ -136,9 +141,9 @@
                 </li>
                 <li class="more-menu">
                     <a href="javascript:;" class="has-arrow">
-                        <div class="parent-icon"><i class='bx bx-category'></i>
+                        <div class="parent-icon"><i class='bx bx-extension'></i>
                         </div>
-                        <div class="menu-title">More</div>
+                        <div class="menu-title">Tools</div>
                     </a>
                     <ul class="more-submenu">
 
@@ -242,7 +247,7 @@
                     <a href="{{ route('agent_chat') }}">
                         <div class="parent-icon"><i class="fadeIn animated bx bx-message-rounded-detail"></i>
                         </div>
-                        <div class="menu-title">Chat @if ($total_unread !== 0)
+                        <div class="menu-title">Talk @if ($total_unread !== 0)
                                 <span class="badge rounded-pill bg-success"
                                     style="margin-left: 10px">{{ $total_unread }}</span>
                             @endif
@@ -263,7 +268,7 @@
                                 <a class="nav-link" href="avascript:;"><i class='bx bx-search'></i>
                                 </a>
                             </li>
-                            <li class="nav-item dropdown dropdown-laungauge d-none d-sm-flex">
+                            <!-- <li class="nav-item dropdown dropdown-laungauge d-none d-sm-flex">
                                 <a class="nav-link" title="Full Screen" onclick="toggleFullScreen()">
                                     <svg viewBox="0 0 1024 1024" class="icon" xmlns="http://www.w3.org/2000/svg"
                                         fill="#212529">
@@ -277,7 +282,7 @@
                                         </g>
                                     </svg>
                                 </a>
-                            </li>
+                            </li> -->
                            
                             <li class="nav-item dropdown dropdown-large">
                                 <!--<a class="nav-link dropdown-toggle dropdown-toggle-nocaret position-relative"-->
@@ -366,7 +371,7 @@
                             <li class="nav-item dropdown dropdown-laungauge d-none d-sm-flex">
                                 <a class="nav-link" href="{{ route('agent.req_data') }}" title="Req new data"
                                     id="ring_bell">
-                                    <svg fill="#000000" height="200px" width="200px" id="Layer_1"
+                                    <svg fill="#ddd8d8" height="200px" width="200px" id="Layer_1"
                                         data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
                                         <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
                                         <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round">
@@ -984,6 +989,7 @@ body > .metismenu > li.more-menu > ul,
   font-weight: 600;
 }
 
+
 </style>
 
 <style>
@@ -1211,6 +1217,8 @@ body > .metismenu > li.more-menu > ul,
                                         margin-right: 5px;
                                     }
                                 </style>
+
+                                
 
                                 <canvas id="timerCanvas{{ $data->id }}" width="300" height="300"></canvas>
                                 <div id="timeLabel{{ $data->id }}">00:00</div>
@@ -2593,7 +2601,7 @@ body > .metismenu > li.more-menu > ul,
 
                             a {
                                 text-decoration: none;
-                                color: #1a1a1a;
+                                color: #e5e7eb;
                             }
 
                             /* Title */
@@ -2755,6 +2763,161 @@ body > .metismenu > li.more-menu > ul,
                                 right: 0;
                                 margin: auto;
                             }
+                        </style>
+                        <style>
+                            /* =====================================================
+ 🔥 FINAL SUPER HEADER SYSTEM (FORCE OVERRIDE)
+===================================================== */
+
+/* ---------- GLOBAL RESET FOR HEADER AREA ---------- */
+header, nav, .topbar, .navbar, .sidebar-wrapper {
+
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* ---------- HEADER BAR ---------- */
+.topbar {
+  background: linear-gradient(
+    90deg,
+    #0b1020,
+    #1e1b4b,
+    #312e81
+  ) !important;
+
+  border-bottom: 1px solid rgba(255,255,255,.15) !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,.6) !important;
+}
+
+/* ---------- HEADER TEXT & LINKS ---------- */
+.topbar a,
+.topbar span,
+.topbar .nav-link,
+.topbar .menu-title {
+  color: #e5e7eb !important;
+  font-weight: 500;
+}
+
+/* ---------- SEARCH BAR ---------- */
+.topbar .search-control,
+.search-bar a.btn,
+.topbar input {
+  background: rgba(255,255,255,.08) !important;
+  border: 1px solid rgba(255,255,255,.18) !important;
+  color: #f9fafb !important;
+  border-radius: 10px;
+}
+
+.topbar input::placeholder {
+  color: #9ca3af !important;
+}
+
+.search-bar a.btn i {
+  color: #9ca3af !important;
+}
+
+/* ---------- SIDEBAR → HORIZONTAL MENU ---------- */
+.sidebar-wrapper {
+  position: relative !important;
+  width: 100%;
+  background: transparent !important;
+}
+
+.metismenu {
+  display: flex !important;
+  align-items: center;
+  gap: 18px;
+}
+
+/* ---------- MENU LINKS ---------- */
+.metismenu > li > a {
+  color: #9ca3af !important;
+  padding: 8px 14px;
+  border-radius: 10px;
+  transition: .3s ease;
+}
+
+.metismenu > li > a:hover,
+.metismenu > li.mm-active > a {
+  color: #fff !important;
+  /* background: linear-gradient(
+    135deg,
+    rgba(99,102,241,.35),
+    rgba(168,85,247,.25)
+  );
+  box-shadow: 0 0 18px rgba(99,102,241,.4); */
+}
+
+/* ---------- BADGES ---------- */
+.sidebar .badge {
+  background: #22c55e;
+  color: #fff;
+  font-size: 11px;
+  border-radius: 12px;
+}
+
+/* ---------- MORE DROPDOWN ---------- */
+.metismenu > li.more-menu {
+  position: relative !important;
+}
+
+.metismenu > li.more-menu > ul {
+  position: absolute !important;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 220px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(15,23,42,.95),
+    rgba(2,6,23,.95)
+  );
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.7);
+
+  opacity: 0;
+  visibility: hidden;
+  transition: .2s ease;
+}
+
+/* show dropdown */
+.metismenu > li.more-menu:hover > ul {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* dropdown items */
+.metismenu > li.more-menu > ul > li > a {
+  color: #e5e7eb !important;
+  padding: 10px 16px;
+}
+
+.metismenu > li.more-menu > ul > li > a:hover {
+  background: rgba(255,255,255,.12);
+  color: #fff !important;
+}
+
+/* ---------- REMOVE ARROWS ---------- */
+.metismenu .has-arrow::after {
+  display: none !important;
+}
+
+/* ---------- KILL CYAN / LIGHT THEMES ---------- */
+.bg-primary,
+.bg-info,
+.bg-warning,
+.bg-success,
+.bg-danger,
+#0dcaf0,
+#71c8fa {
+  background: none !important;
+}
+
+
+
                         </style>
 
                        <div class="wrap">
@@ -3249,6 +3412,8 @@ body > .metismenu > li.more-menu > ul,
             </div>
         </div>
         <!--end header -->
+
+        
         <script>
             // Get the link element
             var submitReportLink = document.getElementById('submitReportLink');

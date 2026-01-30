@@ -1479,18 +1479,27 @@
                                         cursor: not-allowed;
                                     }
 
-                                    .lead-card {
-                                        background-color: #f8f9fc;
-                                        color: #333;
-                                        padding: 15px;
-                                        border-radius: 8px;
-                                        margin-bottom: 10px;
-                                        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-                                        display: flex;
-                                        flex-direction: column;
-                                        position: relative;
-                                        border: 1px solid #e1e4e8;
-                                    }
+                                   .lead-card{
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.14),
+    rgba(255,255,255,0.05)
+  );
+  
+  backdrop-filter: blur(16px);
+  border-radius: 18px;
+  padding: 16px;
+
+  border-left: 5px solid #6366f1; /* primary blue */
+
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.6),
+    inset 0 1px 0 rgba(255,255,255,.12);
+
+  color: #e5e7eb;
+  transition: .3s ease;
+}
+
 
                                     .lead-card:hover {
                                         background-color: #e9ecef;

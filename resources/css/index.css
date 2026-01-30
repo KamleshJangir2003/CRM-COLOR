@@ -1,27 +1,55 @@
 :root {
-            --primary: #3b82f6;
-            --primary-dark: #2563eb;
-            --success: #10b981;
-            --purple: #8b5cf6;
-            --warning: #f59e0b;
-            --danger: #ef4444;
-            --orange: #f97316;
-            --cyan: #06b6d4;
-            --pink: #ec4899;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --text-dark: #1e293b;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
 
-        body {
-            background: var(--bg);
-            font-family: 'Inter', 'Poppins', sans-serif;
-            color: var(--text-dark);
-        }
+  --success: #22c55e;
+  --purple: #a855f7;
+  --warning: #facc15;
+  --danger: #ef4444;
+  --orange: #f97316;
+  --cyan: #22d3ee;
+  --pink: #ec4899;
+
+  /* 🌌 DARK DASHBOARD BASE */
+  --bg: linear-gradient(
+    135deg,
+    #020617,
+    #0f172a,
+    #020617
+  );
+
+  --card-bg: linear-gradient(
+    145deg,
+    rgba(255,255,255,.14),
+    rgba(255,255,255,.05)
+  );
+
+  --text-dark: #f9fafb;
+  --text-muted: #9ca3af;
+
+  --border: rgba(255,255,255,.18);
+
+  --shadow: 
+    0 30px 90px rgba(0,0,0,.65),
+    inset 0 1px 0 rgba(255,255,255,.12);
+
+  --shadow-hover:
+    0 45px 120px rgba(99,102,241,.45);
+}
+
+/* =====================================================
+ 🌌 BODY
+===================================================== */
+body {
+  background:
+    radial-gradient(1200px circle at 10% 10%, rgba(99,102,241,.15), transparent 40%),
+    radial-gradient(1000px circle at 90% 20%, rgba(168,85,247,.18), transparent 45%),
+    var(--bg);
+
+  font-family: 'Inter','Poppins',sans-serif;
+  color: var(--text-dark);
+}
+
 
         .pcoded-content {
             padding: 20px;

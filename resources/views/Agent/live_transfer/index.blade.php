@@ -1,14 +1,26 @@
 @extends('Agent.common.app')
 <style>
 .lead-card{
-    background:#fff;
-    border-radius:14px;
-    border-left:5px solid #dc3545; /* Failed = red */
-    box-shadow:0 6px 18px rgba(0,0,0,0.08);
-    padding:16px;
-    transition:all .25s ease;
-    height:100%;
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.14),
+    rgba(255,255,255,0.05)
+  );
+  
+  backdrop-filter: blur(16px);
+  border-radius: 18px;
+  padding: 16px;
+
+  border-left: 5px solid #6366f1; /* primary blue */
+
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.6),
+    inset 0 1px 0 rgba(255,255,255,.12);
+
+  color: #e5e7eb;
+  transition: .3s ease;
 }
+
 
 .lead-card:hover{
     transform:translateY(-4px);
@@ -75,7 +87,7 @@
         <div class="card-body">
             <div class="d-lg-flex align-items-center mb-4 gap-3">
                 <div class="position-relative">
-                   <h5>Live Transfer Leads</h5>
+                   <h5 style="color: #fff;">Live Transfer Leads</h5>
                 </div>
             </div>
             <div class="table-responsive">

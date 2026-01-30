@@ -18,11 +18,27 @@ body {
 
 	font-size: 14px;
 
-	color: #747474;
+	/* color: #e5e7eb; */
 
 	letter-spacing: .5px;
 
-	background: #f7f7ff;
+	background: radial-gradient(
+    1200px circle at 20% 20%,
+    rgba(99,102,241,0.35),   /* blue glow */
+    transparent 40%
+  ),
+  radial-gradient(
+    1000px circle at 80% 30%,
+    rgba(168,85,247,0.30),   /* purple glow */
+    transparent 45%
+  ),
+  linear-gradient(
+    135deg,
+    #0b1020,
+    #0f172a,
+    #020617
+  );
+
 
 	overflow-x: hidden;
 
@@ -207,28 +223,31 @@ a {
 
 
 .page-footer {
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.12),
+    rgba(255,255,255,0.04)
+  );
+  
+  backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(255,255,255,0.18);
 
-	background: #fff;
+  left: 250px;
+  right: 0;
+  bottom: 0;
 
-	left: 250px;
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+  color: #9ca3af;
 
-	right: 0;
+  box-shadow:
+    0 -20px 60px rgba(0,0,0,.6),
+    inset 0 1px 0 rgba(255,255,255,.12);
 
-	bottom: 0;
-
-	/* position: fixed; */
-
-	text-align: center;
-
-	padding: 7px;
-
-	font-size: 14px;
-
-	border-top: 1px solid #e4e4e4;
-
-	z-index: 3
-
+  z-index: 3;
 }
+
 
 
 
@@ -712,7 +731,7 @@ a {
 
 	font-size: 20px;
 
-	border-right: 1.5px solid #aaa4a4
+	border-right: 1.5px solid #e5e7eb
 
 }
 
@@ -732,7 +751,7 @@ a {
 
 	padding-right: .5rem;
 
-	color: #6c757d;
+	color: #e5e7eb;
 
 	font-family: LineIcons;
 
@@ -4297,9 +4316,9 @@ input::placeholder {
 
 	height: 60px;
 
-	border-left: 1px solid #f0f0f0;
+	/* border-left: 1px solid #f0f0f0;
 
-	border-right: 1px solid #f0f0f0;
+	border-right: 1px solid #f0f0f0; */
 
 }
 
@@ -5421,7 +5440,24 @@ input::placeholder {
 
 /* Header h6 */
 .card.border-0.rounded-4.shadow-sm.w-100 .card-header.bg-light h6.fw-bold.text-dark {
-  color: #ffffff !important;
+    background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.14),
+    rgba(255,255,255,0.05)
+  );
+  
+  backdrop-filter: blur(16px);
+  border-radius: 18px;
+  padding: 16px;
+
+  border-left: 5px solid #6366f1; /* primary blue */
+
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.6),
+    inset 0 1px 0 rgba(255,255,255,.12);
+
+  color: #e5e7eb;
+  transition: .3s ease;
   font-size: 1.1rem !important;
   font-weight: 700 !important;
   margin: 0 !important;
@@ -5430,22 +5466,38 @@ input::placeholder {
 
 /* Card Body */
 .card.border-0.rounded-4.shadow-sm.w-100 .card-body {
-  background: #ffffff;
-  /* padding: 30px 20px !important; */
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.14),
+    rgba(255,255,255,0.05)
+  ) !important;
+
+  backdrop-filter: blur(16px);
+  border-radius: 18px;
+
+  color: #e5e7eb;
+
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.6),
+    inset 0 1px 0 rgba(255,255,255,.12);
 }
+
 
 /* List Group Items */
 .card.border-0.rounded-4.shadow-sm.w-100 .list-group.list-group-flush {
   background: #ffffff;
 }
 
-.card.border-0.rounded-4.shadow-sm.w-100 .list-group-item {
-  background: #ffffff !important;
-  border: none !important;
-  border-top: 1px solid #f3f4f6 !important;
-  padding: 18px 24px !important;
-  transition: background 0.2s ease;
+.card.border-0.rounded-4.shadow-sm.w-100 .card-body h6,
+.card.border-0.rounded-4.shadow-sm.w-100 .card-body strong {
+  color: #f9fafb;
 }
+
+.card.border-0.rounded-4.shadow-sm.w-100 .card-body small,
+.card.border-0.rounded-4.shadow-sm.w-100 .card-body span {
+  color: #9ca3af;
+}
+
 
 .card.border-0.rounded-4.shadow-sm.w-100 .list-group-item:first-child {
   border-top: none !important;
@@ -5562,9 +5614,9 @@ input::placeholder {
 
 /* MERGED HEADER + SIDEBAR NAVIGATION UI */
 header {
-  background: #0dcaf0;
+  background: #6366f1;
   width: 100%;
-  padding-bottom: 5px;
+  padding-bottom: 3px;
 }
 
 /* #menu {
@@ -5648,6 +5700,104 @@ header {
     top: 50px;
   }
 }
+
+/* =====================================================
+ 🔐 CHANGE PASSWORD – SUPER DARK GLASS UI
+===================================================== */
+
+/* PAGE SPACING */
+.page-breadcrumb {
+  margin-bottom: 32px !important;
+}
+
+/* CARD WRAPPER */
+.page-content .card {
+  /* background: linear-gradient(
+    135deg,
+    rgba(15,23,42,.92),
+    rgba(2,6,23,.9)
+  ) !important; */
+  border-radius: 22px;
+  /* border: 1px solid rgba(255,255,255,.08); */
+  backdrop-filter: blur(18px);
+  /* box-shadow: 0 30px 90px rgba(0,0,0,.65); */
+}
+
+/* CARD BODY PADDING */
+.page-content .card-body {
+  padding: 32px 34px;
+}
+
+/* FORM ROW ALIGNMENT */
+.page-content .row.mb-3 {
+  align-items: center;
+  margin-bottom: 22px !important;
+}
+
+/* LEFT LABEL */
+.page-content h6 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #c7d2fe !important;
+}
+
+/* INPUT FIELDS */
+.page-content .form-control {
+  background: rgba(255,255,255,.08) !important;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 14px;
+  height: 44px;
+  padding: 8px 14px;
+  font-size: 14px;
+  color: #ffffff !important;
+}
+
+.page-content .form-control::placeholder {
+  color: #9ca3af;
+}
+
+/* INPUT FOCUS */
+.page-content .form-control:focus {
+  background: rgba(255,255,255,.12);
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99,102,241,.35);
+}
+
+/* SUBMIT BUTTON */
+.page-content .btn-primary {
+  background: linear-gradient(135deg,#6366f1,#a855f7);
+  border: none;
+  border-radius: 14px;
+  padding: 10px 26px;
+  font-size: 14px;
+  box-shadow: 0 12px 35px rgba(99,102,241,.45);
+}
+
+.page-content .btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 45px rgba(168,85,247,.6);
+}
+
+/* FORM WIDTH CONTROL */
+.page-content .col-lg-8 {
+  margin: auto;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  .page-content .card-body {
+    padding: 24px 20px;
+  }
+
+  .page-content .btn-primary {
+    width: 100%;
+  }
+
+  .page-content .col-sm-3 {
+    margin-bottom: 6px;
+  }
+}
+
 
 
 

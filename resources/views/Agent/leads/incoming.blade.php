@@ -1,5 +1,11 @@
 @extends('Agent.common.app')
 @section('main')
+<style>
+    .card-header.bg-gradient-1 {
+    padding: 0.5rem 1.25rem; /* abhi thoda zyada lag raha */
+}
+
+</style>
     <div class="page-wrapper">
         <div class="page-content">
             <!--breadcrumb-->
@@ -133,7 +139,7 @@
                                         <div class="d-flex justify-content-between align-items-center mb-3">
                                             <div>
                                                 <h6 class="mb-0 text-uppercase text-muted small">Received</h6>
-                                                <h5 class="mb-0">{{ $lead->created_at->diffForHumans() }}</h5>
+                                                <h5 class="mb-0" style="color: #ffffff;">{{ $lead->created_at->diffForHumans() }}</h5>
                                             </div>
                                             <div class="bg-light-primary p-2 rounded">
                                                 <i class='bx bxs-bar-chart-alt-2 text-primary fs-4'></i>

@@ -1,6 +1,6 @@
 
 .h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
-    color: #32393f
+    /* color: #e5e7eb;  */
 }
 
 a {
@@ -277,11 +277,11 @@ a {
 	background-color: transparent
 }
 
-.card {
+/* .card {
     border: 0 solid transparent;
 	margin-bottom: 1.5rem;
 	box-shadow: 0 2px 6px 0 rgb(218 218 253 / 65%), 0 2px 6px 0 rgb(206 206 238 / 54%);
-}
+} */
 
 .card-header {
 	background-color: rgba(0, 0, 0, .0);
@@ -305,10 +305,10 @@ a {
 .border-success {
 	border-color: #15ca20!important
 }
-
+/* 
 .border-danger {
 	border-color: #fd3550!important
-}
+} */
 
 
 

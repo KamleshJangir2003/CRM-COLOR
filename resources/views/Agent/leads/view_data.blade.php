@@ -1,39 +1,5 @@
 @extends('Agent.common.app')
 @section('main')
-<style>
-   .lead-card {
-    position: relative !important;
-    overflow: visible !important;
-}
-
-.lead-status-dropdown .lead-status-menu {
-    position: absolute !important;
-    top: 100% !important;
-    left: 0 !important;
-    z-index: 999999 !important;
-    
-    width: max-content;
-    min-width: 180px;
-    max-width: 220px;
-
-    padding: 6px 0;
-    background: #8a9abd;
-    border-radius: 8px;
-
-    max-height: 260px;
-    overflow-y: auto;
-
-    display: none;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-}
-
-.lead-status-dropdown .lead-status-menu.show {
-    display: block;
-}
-
-
-
-</style>
 
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
@@ -43,6 +9,24 @@
     <div class="page-wrapper">
         <div class="page-content">
             <style>
+                /* ===== LEAD STATUS DROPDOWN – FINAL ===== */
+
+.lead-status-dropdown {
+    position: relative;
+}
+
+
+
+.lead-status-item {
+    padding: 10px 14px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.lead-status-item:hover {
+    background: #e9ecef;
+}
+
                 .slider {
                     background-color: #333;
                     color: #fff;
@@ -71,11 +55,50 @@
   margin-bottom: 6px;
 }
 
+
+
+/* 🔥 DROPDOWN POWER */
+/* .lead-status-menu {
+    position: absolute !important;
+    z-index: 999999 !important;
+} */
+/* 🔥 FORCE white text for Start / End only */
+#startNumber,
+#endNumber {
+    color: #fff !important;
+    background-color: transparent !important;
+    border: 1px solid rgba(255,255,255,0.6) !important;
+}
+
+/* 🔥 Placeholder white */
+#startNumber::placeholder,
+#endNumber::placeholder {
+    color: #fff !important;
+    opacity: 1 !important;
+}
+
+/* 🔥 Focus state */
+#startNumber:focus,
+#endNumber:focus {
+    color: #fff !important;
+    background-color: transparent !important;
+    box-shadow: 0 0 0 0.15rem rgba(255,255,255,0.35) !important;
+    border-color: #fff !important;
+}
+
+/* 🔥 Chrome number arrows white */
+#startNumber::-webkit-inner-spin-button,
+#endNumber::-webkit-inner-spin-button,
+#startNumber::-webkit-outer-spin-button,
+#endNumber::-webkit-outer-spin-button {
+    filter: invert(1);
+}
+
             </style>
 
             <!--breadcrumb-->
             <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3 justify-content-between">
-                <div class="breadcrumb-title pe-3">Leads </div>
+                <div class="breadcrumb-title pe-3" style="color: #fff;">Leads </div>
                 <div class="ps-3">
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb mb-0 p-0">
@@ -234,7 +257,7 @@
             {{ $data->form_status }}
         </button>
 
-        <div class="dropdown-menu lead-status-menu">
+        <div class="lead-status-menu">
 
             <a class="dropdown-item lead-status-item update-status" href="javascript:void(0)" data-lead-id="{{ $data->id }}" data-status="Voice Mail">Voice Mail</a>
             <a class="dropdown-item lead-status-item update-status" href="javascript:void(0)" data-lead-id="{{ $data->id }}" data-status="Not Intrested">Not Intrested</a>
@@ -331,45 +354,10 @@
 }
 
 </style>
- <!-- <div class="btn-group lead-status-dropdown">
-    <button type="button"
-        class="btn text-white lead-status-btn"
-        style="
-        @if($data->form_status == 'NEW') background:#119711;
-        @elseif($data->form_status == 'Voice Mail') background:#742dc1;
-        @elseif($data->form_status == 'Not Connected') background:#e6ca00;color:black;
-        @elseif(in_array($data->form_status, ['Not Intrested','Wrong Number','DND'])) background:#d91c1c;
-        @else background:#444;
-        @endif
-        padding:3px 15px;border:none;border-radius:20px;font-size:13px;">
-        {{ $data->form_status }}
-    </button>
 
-    <div class="dropdown-menu lead-status-menu dropdown-menu-end">
-        <a class="dropdown-item lead-status-item update-status" href="javascript:void(0)" data-lead-id="{{ $data->id }}" data-status="Voice Mail">Voice Mail</a>
-        <a class="dropdown-item lead-status-item update-status" href="javascript:void(0)" data-lead-id="{{ $data->id }}" data-status="Not Intrested">Not Intrested</a>
-        <a class="dropdown-item lead-status-item update-status" href="javascript:void(0)" data-lead-id="{{ $data->id }}" data-status="Not Connected">Not Connected</a>
-        <a class="dropdown-item lead-status-item update-status" href="javascript:void(0)" data-lead-id="{{ $data->id }}" data-status="Wrong Number">Wrong Number</a>
-        <a class="dropdown-item lead-status-item update-status" href="javascript:void(0)" data-lead-id="{{ $data->id }}" data-status="WON">WON</a>
-        <a class="dropdown-item lead-status-item update-status" href="javascript:void(0)" data-lead-id="{{ $data->id }}" data-status="DND">DND</a>
-    </div>
-</div> -->
 
 <style>
-    /* Lead Status Dropdown – isolated fix */
-.lead-status-dropdown .lead-status-menu {
-  
-    white-space: normal !important;
-    min-width: 240px;
-}
-
-.lead-status-dropdown .lead-status-item {
-    display: block !important;
-    width: 100%;
-    text-align: left;
-    padding: 8px 15px;
-    font-size: 14px;
-}
+ 
 .lead-name-row {
     display: flex;
     align-items: center;
@@ -393,32 +381,7 @@
         margin-left: auto;
     }
 }
-.lead-status-dropdown {
-    position: relative;
-}
 
-/* default hidden */
-.lead-status-dropdown .lead-status-menu {
-    display: none;
-    position: absolute;
-    top: 100%;
-
-    /* 🔥 LEFT align instead of RIGHT */
-    left: 0;
-    right: auto;
-
-    min-width: 240px;
-    background: #d3d8d6;
-    border-radius: 6px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-    white-space: normal;
-
-    z-index: 99999;
-}
-
-.lead-status-dropdown .lead-status-menu.show {
-    display: block;
-}
 
 .lead-status-dropdown .lead-status-item {
     display: block;
@@ -476,27 +439,44 @@
     position: relative !important;
 }
 
-/* Dropdown Menu - Absolute positioning with high z-index */
-.lead-status-dropdown .lead-status-menu {
-    position: absolute !important;
-    top: 100% !important;
-    left: 0 !important;
-    z-index: 9999 !important;
+</style>
+<style>
+    /* ✅ FINAL LEAD STATUS DROPDOWN */
+
+.lead-status-dropdown {
+    position: relative;
 }
+
+.lead-status-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 240px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    display: none;
+    z-index: 99999;
+}
+
+.lead-status-menu.show {
+    display: block;
+}
+
+.lead-status-item {
+    display: block;
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.lead-status-item:hover {
+    background: #e9ecef;
+}
+
 </style>
 
-                            <!-- <tfoot>
-                                <tr>
-                                    <th scope="col">#</th>
-                                    <th scope="col">Company Name</th>
-                                    <th scope="col">Phone</th>
-                                    <th scope="col">Company Rep1</th>
-                                    <th scope="col">State</th>
-                                    <th scope="col">Status</th>
-                                    <th scope="col">Date</th>
-                                    <th scope="col">Action</th>
-                                </tr>
-                            </tfoot> -->
                         </table>
                     </div>
                 </div>
@@ -698,6 +678,7 @@
 
 
             </style>
+  
 
     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 </div>
@@ -1900,81 +1881,7 @@
     <!--end page wrapper -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-  <script>
-let lastStatusChangeTime = 0; // ⏱️ last change time
-const COOLDOWN = 5000; // 5 seconds
 
-$(document).ready(function () {
-
-    $('.update-status').on('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-
-        const now = Date.now();
-
-        // ⛔ cooldown check
-        if (now - lastStatusChangeTime < COOLDOWN) {
-            const waitSec = Math.ceil((COOLDOWN - (now - lastStatusChangeTime)) / 1000);
-            alert(`⏳ Please dial this number first.`);
-            return;
-        }
-        // ${waitSec}
-
-        // ✅ allow change
-        lastStatusChangeTime = now;
-
-        $('.lead-status-menu').removeClass('show');
-
-        var leadId = $(this).data('lead-id');
-        var status = $(this).data('status');
-        var managerfwd = $('#manager_id').val();
-        var $button = $(this).closest('.lead-status-dropdown').find('.lead-status-btn');
-
-        // 🔥 INSTANT UI CHANGE
-        $button.text(status);
-
-        let color = '#119711';
-        let textColor = '#fff';
-
-        switch (status) {
-            case 'Voice Mail':
-                color = '#742dc1';
-                break;
-            case 'Not Intrested':
-            case 'Wrong Number':
-            case 'DND':
-                color = '#d91c1c';
-                break;
-            case 'Not Connected':
-                color = '#e6ca00';
-                textColor = '#000';
-                break;
-            case 'Insured Leads':
-                color = '#17a2b8';
-                break;
-        }
-
-        $button.attr(
-            'style',
-            `background:${color};color:${textColor};padding:3px 15px;border:none;border-radius:20px;font-size:13px;`
-        );
-
-        // ✅ AJAX CALL
-        $.ajax({
-            url: '{{ route('agent_status_update') }}',
-            method: 'POST',
-            data: {
-                lead_id: leadId,
-                status: status,
-                mangerfwd: managerfwd,
-                _token: '{{ csrf_token() }}'
-            }
-        });
-
-    });
-
-});
-</script>
 
     <script>
         $(document).ready(function() {
@@ -2337,24 +2244,124 @@ $(document).ready(function () {
     </script>
 
 
-    
+<script>
+let lastStatusChangeTime = 0;
+const COOLDOWN = 5000;
+
+$(document).on('click', '.update-status', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const now = Date.now();
+    if (now - lastStatusChangeTime < COOLDOWN) {
+        alert('⏳ Please dial this number first.');
+        return;
+    }
+    lastStatusChangeTime = now;
+
+    const status = $(this).data('status');
+    const leadId = $(this).data('lead-id');
+    const managerfwd = $('#manager_id').val();
+    const $btn = $(this).closest('.lead-status-dropdown').find('.lead-status-btn');
+
+    // 🔻 dropdown close
+    $('.lead-status-menu').removeClass('show');
+
+    // 🔥 UI UPDATE
+    let color = '#119711', textColor = '#fff';
+
+    switch (status) {
+        case 'Voice Mail': color = '#742dc1'; break;
+        case 'Not Intrested':
+        case 'Wrong Number':
+        case 'DND': color = '#d91c1c'; break;
+        case 'Not Connected': color = '#e6ca00'; textColor = '#000'; break;
+        case 'Insured': color = '#17a2b8'; break;
+    }
+
+    $btn.text(status).attr(
+        'style',
+        `background:${color};color:${textColor};
+         padding:3px 15px;border:none;border-radius:20px;font-size:13px;`
+    );
+
+    const statusRoutes = {
+        'Voice Mail': 'VoiceMail',
+        'Not Intrested': 'NotInterested',
+        'Not Connected': 'NotConnected',
+        'Wrong Number': 'WrongNumber',
+        'Insured Leads': 'InsuredLeads',
+        'WON': 'WON',
+        'DND': 'DND'
+    };
+
+    // 🔥 SAVE STATUS FOR NEXT PAGE LOAD
+localStorage.setItem('lead_status_' + leadId, status);
+
+
+
+    // ✅ SINGLE AJAX
+    $.ajax({
+        url: '{{ route('agent_status_update') }}',
+        method: 'POST',
+        data: {
+            lead_id: leadId,
+            status: status,
+            mangerfwd: managerfwd,
+            _token: '{{ csrf_token() }}'
+        },
+        success: function () {
+            alert('Status updated successfully ✔');
+
+            // 🔁 redirect (if needed)
+            if (statusRoutes[status]) {
+                window.location.href =
+                    "{{ url('/admin') }}/" + statusRoutes[status] + "/leads";
+            }
+        }
+    });
+});
+</script>
+<!-- <script>
+    success: function () {
+
+    // ✅ save status locally
+    localStorage.setItem(
+        'lead_status_' + leadId,
+        status
+    );
+
+    alert('Status updated successfully ✔');
+
+    if (statusRoutes[status]) {
+        window.location.href =
+            "{{ url('/admin') }}/" + statusRoutes[status] + "/leads";
+    }
+}
+
+</script> -->
+
+  
+
+
 <script>
 $(document).on('click', '.lead-status-btn', function (e) {
     e.preventDefault();
     e.stopPropagation();
 
-    let $menu = $(this).next('.lead-status-menu');
+    const $btn = $(this);
+    const $menu = $btn.siblings('.lead-status-menu');
 
-    // agar ye dropdown already open hai → close
+    // agar already open hai → close
     if ($menu.hasClass('show')) {
         $menu.removeClass('show');
         return;
     }
 
-    // pehle sab close karo
+    // sab close
     $('.lead-status-menu').removeClass('show');
 
-    // sirf current open karo
+    // open current
     $menu.addClass('show');
 });
 
@@ -2363,49 +2370,13 @@ $(document).on('click', '.lead-status-menu', function (e) {
     e.stopPropagation();
 });
 
-// bahar click pe sab band
+// bahar click → band
 $(document).on('click', function () {
     $('.lead-status-menu').removeClass('show');
 });
-
-// dropdown item click pe close
-$(document).on('click', '.update-status', function () {
-    $('.lead-status-menu').removeClass('show');
-});
-</script>
-<script>
-<script>
-$(document).on('click', '.update-status', function () {
-
-    const status = $(this).data('status');
-
-    // STATUS → URL MAP
-    const statusRoutes = {
-        'Voice Mail': 'VoiceMail',
-        'Not Intrested': 'NotInterested',
-        'Not Connected': 'NotConnected',
-        'Wrong Number': 'WrongNumber',
-         'Insured Leads': 'InsuredLeads',
-        'WON': 'WON',
-        'DND': 'DND'
-    };
-
-    if (!statusRoutes[status]) {
-        alert('Invalid status selected');
-        return;
-    }
-
-    const baseUrl = "{{ url('/admin') }}/";
-    const redirectUrl = baseUrl + statusRoutes[status] + '/leads';
-
-    // optional success message
-    alert('Status updated successfully ✔');
-
-    window.location.href = redirectUrl;
-});
 </script>
 
-</script>
+
 <script>
 $(document).on('click', '.status-link', function () {
 
@@ -2466,17 +2437,40 @@ window.onclick = function(event) {
         });
     });
 </script>
+<script>
+$(document).on('click', '.lead-status-btn', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
 
+    const $btn = $(this);
+    const $menu = $btn.next('.lead-status-menu');
 
+    // sab band
+    $('.lead-status-menu').removeClass('show');
 
+    // body me append
+    $('body').append($menu);
 
+    const rect = this.getBoundingClientRect();
 
+    $menu.css({
+        position: 'absolute',
+        top: rect.bottom + window.scrollY + 6 + 'px',
+        left: rect.left + window.scrollX + 'px'
+    });
 
+    $menu.addClass('show');
+});
 
+// dropdown ke andar click pe band na ho
+$(document).on('click', '.lead-status-menu', function (e) {
+    e.stopPropagation();
+});
 
-
-
-
-
+// bahar click → band
+$(document).on('click', function () {
+    $('.lead-status-menu').removeClass('show');
+});
+</script>
 
 @endsection

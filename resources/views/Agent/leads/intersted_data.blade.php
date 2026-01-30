@@ -12,13 +12,27 @@
         }
     </style>
     <style>
-        .lead-card{
-    background:#fff;
-    border-radius:12px;
-    box-shadow:0 0 10px rgba(0,0,0,0.08);
-    padding:15px;
-    border-left:5px solid #0d6efd;
+      .lead-card{
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.14),
+    rgba(255,255,255,0.05)
+  );
+  
+  
+  border-radius: 18px;
+  padding: 16px;
+
+  border-left: 5px solid #6366f1; /* primary blue */
+
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.6),
+    inset 0 1px 0 rgba(255,255,255,.12);
+
+  color: #e5e7eb;
+  transition: .3s ease;
 }
+
 
 .red-card{
     border-left:5px solid #ff0000;
@@ -105,7 +119,7 @@
         <div class="page-content">
             <!--breadcrumb-->
             <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-                <div class="breadcrumb-title pe-3">Leads</div>
+                <div class="breadcrumb-title pe-3" style="color: #fff;">Leads</div>
                 <div class="ps-3">
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb mb-0 p-0">
@@ -249,11 +263,17 @@
         <div class="lead-footer d-flex justify-content-between align-items-center">
 
             <!-- STATUS DROPDOWN (SAME WORKING) -->
-            <div class="btn-group stop-click">
-               <button class="btn btn-sm dropdown-toggle status-btn"
-        data-bs-toggle="dropdown">
+            <div class="btn-group">
+<button
+    class="btn btn-sm dropdown-toggle status-btn"
+    data-bs-toggle="dropdown"
+    data-bs-display="static"
+    aria-expanded="false">
     {{ $data->form_status }}
 </button>
+
+
+
 <style>
     .status-btn{
     background-color: #198754 !important; /* Bootstrap green */
@@ -261,9 +281,31 @@
     border: none;
 }
 
+
+
+/* 🔥 FIX DROPDOWN CUTTING ISSUE */
+
+.lead-card,
+.lead-footer,
+.col-xl-4,
+.col-lg-6,
+.col-md-6,
+.col-sm-12 {
+    overflow: visible !important;
+}
+
+/* Dropdown ko upar lao */
+.dropdown-menu {
+    z-index: 9999 !important;
+    position: absolute !important;
+}
+
+/* backdrop-filter stacking context break */
+
+
 </style>
-               <div class="dropdown-menu disable-click">
-    <a class="dropdown-item">NEW</a>
+               <div class="dropdown-menu">
+    <!-- <a class="dropdown-item">NEW</a> -->
     <a class="dropdown-item">Voice Mail</a>
     <a class="dropdown-item">Not Connected</a>
     <a class="dropdown-item">Wrong Number</a>
@@ -2324,6 +2366,24 @@ document.querySelectorAll('.call-mail-option').forEach(label => {
     });
 });
 </script>
+<script>
+document.addEventListener('show.bs.dropdown', function (event) {
+    const toggle = event.target;
+    const menu = toggle.nextElementSibling;
+    if (!menu) return;
+
+    // BEFORE opening — body me le jao
+    document.body.appendChild(menu);
+
+    const rect = toggle.getBoundingClientRect();
+    menu.style.position = 'absolute';
+    menu.style.top = rect.bottom + window.scrollY + 'px';
+    menu.style.left = rect.left + window.scrollX + 'px';
+    menu.style.zIndex = '9999';
+});
+</script>
+
+
 
 
 

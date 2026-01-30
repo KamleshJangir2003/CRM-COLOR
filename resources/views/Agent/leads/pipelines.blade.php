@@ -11,13 +11,27 @@
                 }
     </style>
     <style>
-        .lead-card{
-  background:#fff;
-  border-radius:12px;
-  box-shadow:0 0 10px rgba(0,0,0,0.08);
-  padding:15px;
-  border-left:5px solid #0d6efd;
+    .lead-card{
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,0.14),
+    rgba(255,255,255,0.05)
+  );
+  
+ 
+  border-radius: 18px;
+  padding: 16px;
+
+  border-left: 5px solid #6366f1; /* primary blue */
+
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.6),
+    inset 0 1px 0 rgba(255,255,255,.12);
+
+  color: #e5e7eb;
+  transition: .3s ease;
 }
+
 
 .green-card{ border-left:5px solid #198754; }
 .red-card{ border-left:5px solid #ff0000; }
@@ -105,7 +119,7 @@
         <div class="page-content">
             <!--breadcrumb-->
             <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
-                <div class="breadcrumb-title pe-3">Leads</div>
+                <div class="breadcrumb-title pe-3" style="color: #eee;">Leads</div>
                 <div class="ps-3">
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb mb-0 p-0">
