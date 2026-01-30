@@ -509,3 +509,8 @@ Route::get('agent/leads', [dashboard_agentcontroller::class, 'agent_leads'])
     'agent/loss-runs-required',
     [App\Http\Controllers\Agent\dashboard_agentcontroller::class, 'lossRunsLeads']
 )->name('agent.lossruns');
+
+Route::post('/admin/save-notice', [AdminController::class, 'saveNotice'])
+    ->name('admin.notice.save');
+    Route::get('/admin/notice', [AdminController::class, 'noticePage'])
+    ->name('admin.notice');

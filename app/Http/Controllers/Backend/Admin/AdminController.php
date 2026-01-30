@@ -8,6 +8,8 @@ use App\Models\ExcelData;
 use App\Models\offer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
+
 
 class AdminController extends Controller
 {
@@ -60,6 +62,7 @@ class AdminController extends Controller
     }
 
     public function clearCache($opt = true)
+    
     {
         $exitCode = \Artisan::call('config:clear');
         $exitCode = \Artisan::call('cache:clear');
@@ -81,4 +84,30 @@ class AdminController extends Controller
             Files cached successfully! <br>
             Blade templates cached successfully! <br>';
     }
+    public function saveNotice(Request $request)
+{
+    $request->validate([
+        'message' => 'required'
+    ]);
+
+    // Sab purane notice inactive
+    DB::table('notices')->update([
+        'status' => 0
+    ]);
+
+    // New notice save
+    DB::table('notices')->insert([
+        'message' => $request->message,
+        'status' => 1,
+        'created_at' => now()
+    ]);
+
+    return redirect()->back()->with('success', 'Agent notice updated successfully!');
+}
+public function noticePage()
+{
+    return view('admin.notice');
+}
+
+
 }
