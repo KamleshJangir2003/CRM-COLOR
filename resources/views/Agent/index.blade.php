@@ -30,10 +30,10 @@
  🌌 GLOBAL BACKGROUND
 ===================================================== */
 body {
-  background:
+  /* background:
     radial-gradient(1200px circle at 10% 10%, rgba(99,102,241,.15), transparent 40%),
     radial-gradient(1000px circle at 90% 20%, rgba(168,85,247,.18), transparent 45%),
-    linear-gradient(135deg, #020617, #0f172a, #020617);
+    linear-gradient(135deg, #020617, #0f172a, #020617); */
   color: var(--text-main);
 }
 
@@ -200,8 +200,8 @@ p, span, small {
 }
 
 .circle-text h3 {
-  font-size:34px;
-  font-weight:900;
+  font-size:24px;
+  font-weight:700;
 }
 
 /* =====================================================
@@ -500,6 +500,34 @@ p, span, small {
     font-size: 18px;
   }
 }
+/* ===== PROGRESS RING ENHANCEMENT ===== */
+.progress-circle {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 452;
+  animation: rotateGlow 6s linear infinite;
+  filter: drop-shadow(0 0 12px rgba(168,85,247,.6));
+}
+
+@keyframes rotateGlow {
+  from { transform: rotate(0deg); transform-origin: 50% 50%; }
+  to   { transform: rotate(360deg); transform-origin: 50% 50%; }
+}
+
+/* ===== STAT CARD GLASS EFFECT ===== */
+.stat-card {
+  background: rgba(255,255,255,.05);
+  backdrop-filter: blur(14px);
+  border-radius: 16px;
+  transition: .3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 14px 35px rgba(0,0,0,.45);
+}
+
 
 
    </style>
