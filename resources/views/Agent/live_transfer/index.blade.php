@@ -51,12 +51,12 @@
 .lead-body p{
     margin:4px 0;
     font-size:14px;
-    color:#6c757d;
+    color:#ffffff;
 }
 
 .lead-body i{
     margin-right:6px;
-    color:#0d6efd;
+    
 }
 
 .lead-footer{
@@ -107,22 +107,23 @@
    <p>
     <i class="bx bx-user"></i>
     <strong>Rep:</strong>
-    <a href="#" 
-       class="text-primary fw-semibold"
-       data-id="{{ $transfer->id }}"
-       data-company="{{ $transfer->company_name }}"
-       data-phone="{{ $transfer->phone }}"
-       data-email="{{ $transfer->email }}"
-       data-rep="{{ $transfer->company_rep1 }}"
-       data-address="{{ $transfer->business_address }}"
-       data-city="{{ $transfer->business_city }}"
-       data-state="{{ $transfer->business_state }}"
-       data-zip="{{ $transfer->business_zip }}"
-       data-dot="{{ $transfer->dot }}"
-       data-mc="{{ $transfer->mc_docket }}"
-       onclick="openModal(this)">
-        {{ $transfer->company_rep1 ?? 'N/A' }}
-    </a>
+ <a href="javascript:void(0)"
+   class="text-primary fw-semibold open-lead"
+   data-id="{{ $transfer->id }}"
+   data-company="{{ e($transfer->company_name ?? '') }}"
+   data-phone="{{ e($transfer->phone ?? '') }}"
+   data-email="{{ e($transfer->email ?? '') }}"
+   data-rep="{{ e($transfer->company_rep1 ?? '') }}"
+   data-address="{{ e($transfer->business_address ?? '') }}"
+   data-city="{{ e($transfer->business_city ?? '') }}"
+   data-state="{{ e($transfer->business_state ?? '') }}"
+   data-zip="{{ e($transfer->business_zip ?? '') }}"
+   data-dot="{{ e($transfer->dot ?? '') }}"
+   data-mc="{{ e($transfer->mc_docket ?? '') }}">
+   {{ $transfer->company_rep1 ?? 'N/A' }}
+</a>
+
+
 </p>
 
 
@@ -216,7 +217,7 @@
                                 <h4>Lead</h4>
                                 <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                                     aria-label="Close">
-                                                                    <span aria-hidden="true">&times;</span>
+                                                                    <span aria-hidden="true"></span>
                                                                 </button>
                             </div>
                             <div class="modal-body" style="padding:40px">
@@ -681,7 +682,8 @@ function submitResubmit() {
     });
 }
 
-function openModal(element) {
+function openModal(event, element) {
+    event.preventDefault();
     // Get data from attributes
     const id = element.getAttribute('data-id');
     const company = element.getAttribute('data-company');

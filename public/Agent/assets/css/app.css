@@ -5724,9 +5724,9 @@ header {
 }
 
 /* CARD BODY PADDING */
-.page-content .card-body {
+/* .page-content .card-body {
   padding: 32px 34px;
-}
+} */
 
 /* FORM ROW ALIGNMENT */
 .page-content .row.mb-3 {
@@ -5738,7 +5738,7 @@ header {
 .page-content h6 {
   font-size: 14px;
   font-weight: 500;
-  color: #c7d2fe !important;
+  color: #ffffff !important;
 }
 
 /* INPUT FIELDS */

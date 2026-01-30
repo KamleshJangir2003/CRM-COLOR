@@ -1547,7 +1547,7 @@
                                         </div>
                                     </div><!--end col-->
                                     <hr/>
-                                    <h5 class="mb-3">Loss Runs / Docs Files <br>
+                                    <h5 class="mb-3">Loss Runs / Files <br>
                                 <small style="color:red;">
     Allowed file types: ZIP, PDF, DOC, DOCX
 </small></h5>

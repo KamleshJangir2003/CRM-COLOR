@@ -106,12 +106,20 @@
 
     </style>
     <style>
-        .company-name{
-    max-width: 260px;   /* adjust as per layout */
+     .company-wrap{
+    display: flex;
+    gap: 6px;
+    max-width: 260px;
+}
+
+.company-name{
+    flex: 1;                /* ⭐ KEY LINE */
+    min-width: 0;           /* ⭐ FLEX BUG FIX */
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
 
     </style>
     <!--start page wrapper -->
@@ -203,13 +211,16 @@
 
     <!-- BODY -->
     <div class="lead-body">
-         <p>
-        <strong>Company:</strong>
-        <span class="phone_copy" onclick="copyPhoneNumber()"
-          style="{{ !empty($data->red_mark) ? 'background:#ff6666;padding:3px;' : '' }}">
-          {{ $data->company_name }}
-        </span>
-      </p>
+       <p class="company-wrap">
+  <strong>Company:</strong>
+  <span class="phone_copy company-name"
+        onclick="copyPhoneNumber()"
+        title="{{ $data->company_name }}"
+        style="{{ !empty($data->red_mark) ? 'background:#ff6666;padding:3px;' : '' }}">
+    {{ $data->company_name }}
+  </span>
+</p>
+
 
       <p>
         <strong>Phone:</strong>

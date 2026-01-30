@@ -1512,7 +1512,7 @@ body > .metismenu > li.more-menu > ul,
             <div class="modal-dialog modal-xl">
                 <div class="modal-content">
                     <div class="modal-header border-bottom">
-                        <h4>Lead</h4>
+                        <h4 style="color:#212529">Lead</h4>
                         <button type="button" class="btn-close" data-bs-dismiss="modal"
                             aria-label="Close"></button>
                     </div>
@@ -2826,7 +2826,7 @@ header, nav, .topbar, .navbar, .sidebar-wrapper {
 .metismenu {
   display: flex !important;
   align-items: center;
-  gap: 18px;
+  /* gap: 18px; */
 }
 
 /* ---------- MENU LINKS ---------- */
