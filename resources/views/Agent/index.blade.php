@@ -686,7 +686,7 @@ p, span, small {
 
     <div class="goal-header">
       <div class="title">
-        <h5>🎯 Monthly Performance</h5>
+        <h5>🎯 Monthley Performance</h5>
         <small>
           {{ $agentGoal ? \Carbon\Carbon::parse($agentGoal->target_month)->format('F Y') : 'No Target Set' }}
         </small>
