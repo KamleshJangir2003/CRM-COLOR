@@ -9,23 +9,37 @@
     <div class="page-wrapper">
         <div class="page-content">
             <style>
-                /* ===== LEAD STATUS DROPDOWN – FINAL ===== */
-
+  
 .lead-status-dropdown {
     position: relative;
 }
 
+.lead-status-menu {
+    position: absolute;
+ 
+    background: #fff;
+    border-radius: 10px;
+   
+    z-index: 9999999;
+    display: none;
+}
 
+.lead-status-menu.show {
+    display: block;
+}
 
 .lead-status-item {
     padding: 10px 14px;
     font-size: 14px;
     cursor: pointer;
+    color: #000;
 }
 
 .lead-status-item:hover {
-    background: #e9ecef;
+    background: #2664a3;
+    color: #fff;
 }
+
 
                 .slider {
                     background-color: #333;
@@ -361,7 +375,7 @@
 .lead-name-row {
     display: flex;
     align-items: center;
-    justify-content: space-between; /* 🔥 name left, button right */
+     /* 🔥 name left, button right */
     gap: 10px;
 }
 
@@ -432,50 +446,45 @@
 <style>
 .black-row { background:#1a1a1a !important; color:white !important; }
 .green-row { background:#e8f8e8 !important; border-left:5px solid #119711 !important; }
-.lead-card:hover { transform:translateY(-3px); transition:0.2s; }
-
-/* Lead Card Container - Set to relative positioning */
-.lead-card {
-    position: relative !important;
-}
-
-</style>
-<style>
-    /* ✅ FINAL LEAD STATUS DROPDOWN */
-
-.lead-status-dropdown {
-    position: relative;
-}
-
 .lead-status-menu {
     position: absolute;
     top: 100%;
-    left: 0;
-    min-width: 240px;
-    background: #f8f9fa;
+    right: 0;
+    min-width: 150px;        /* thoda compact */
+      background: linear-gradient(145deg, #1b2340, #0f172a);
     border-radius: 8px;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    padding: 4px;           /* 🔥 outer padding kam */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    z-index: 9999999;
     display: none;
-    z-index: 99999;
 }
 
 .lead-status-menu.show {
     display: block;
 }
 
+/* 🔥 ITEM SIZE CONTROL */
 .lead-status-item {
     display: block;
-    width: 100%;
-    padding: 10px 14px;
-    font-size: 14px;
+    padding: 6px 12px;
+    font-size: 13px;
+    line-height: 0.8;
+    color: #e5e7eb;                 /* 🔥 light text */
     cursor: pointer;
+    border-radius: 6px;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 .lead-status-item:hover {
-    background: #e9ecef;
+    background: linear-gradient(135deg, #2563eb, #7c3aed); /* 🔥 hover glow */
+    color: #ffffff;
 }
 
+
+
+
 </style>
+
 
                         </table>
                     </div>
@@ -2253,11 +2262,11 @@ $(document).on('click', '.update-status', function (e) {
     e.stopPropagation();
 
     const now = Date.now();
-    if (now - lastStatusChangeTime < COOLDOWN) {
-        alert('⏳ Please dial this number first.');
-        return;
-    }
-    lastStatusChangeTime = now;
+  if (now - lastStatusChangeTime < COOLDOWN) {
+    alert('⏳ Please dial this number first.');
+    return; // ✅ yahin rehne do
+}
+lastStatusChangeTime = now;
 
     const status = $(this).data('status');
     const leadId = $(this).data('lead-id');
@@ -2276,7 +2285,8 @@ $(document).on('click', '.update-status', function (e) {
         case 'Wrong Number':
         case 'DND': color = '#d91c1c'; break;
         case 'Not Connected': color = '#e6ca00'; textColor = '#000'; break;
-        case 'Insured': color = '#17a2b8'; break;
+        case 'Insured Leads': color = '#17a2b8'; break;
+
     }
 
     $btn.text(status).attr(
@@ -2349,20 +2359,11 @@ $(document).on('click', '.lead-status-btn', function (e) {
     e.preventDefault();
     e.stopPropagation();
 
-    const $btn = $(this);
-    const $menu = $btn.siblings('.lead-status-menu');
+    const $menu = $(this).siblings('.lead-status-menu');
 
-    // agar already open hai → close
-    if ($menu.hasClass('show')) {
-        $menu.removeClass('show');
-        return;
-    }
-
-    // sab close
-    $('.lead-status-menu').removeClass('show');
-
-    // open current
-    $menu.addClass('show');
+    // toggle current
+    $('.lead-status-menu').not($menu).removeClass('show');
+    $menu.toggleClass('show');
 });
 
 // dropdown ke andar click pe band na ho
@@ -2377,7 +2378,8 @@ $(document).on('click', function () {
 </script>
 
 
-<script>
+
+<!-- <script>
 $(document).on('click', '.status-link', function () {
 
     const status = $(this).data('status');
@@ -2387,8 +2389,8 @@ $(document).on('click', '.status-link', function () {
 
     window.location.href = baseUrl + status + '/leads';
 });
-</script>
-<script>
+</script> -->
+<!-- <script>
 function openScriptModal() {
     document.getElementById('scriptModal').style.display = 'block';
     document.body.style.overflow = 'hidden';
@@ -2398,22 +2400,17 @@ function closeScriptModal() {
     document.getElementById('scriptModal').style.display = 'none';
     document.body.style.overflow = 'auto';
 }
-</script>
+</script> -->
+
 <script>
 function openScriptModal() {
-    document.getElementById("scriptModal").style.display = "block";
+    document.getElementById('scriptModal').style.display = 'block';
+    document.body.style.overflow = 'hidden';
 }
 
 function closeScriptModal() {
-    document.getElementById("scriptModal").style.display = "none";
-}
-
-// Modal ke bahar click karne par close
-window.onclick = function(event) {
-    let modal = document.getElementById("scriptModal");
-    if (event.target == modal) {
-        modal.style.display = "none";
-    }
+    document.getElementById('scriptModal').style.display = 'none';
+    document.body.style.overflow = 'auto';
 }
 </script>
 <script>
@@ -2437,40 +2434,6 @@ window.onclick = function(event) {
         });
     });
 </script>
-<script>
-$(document).on('click', '.lead-status-btn', function (e) {
-    e.preventDefault();
-    e.stopPropagation();
 
-    const $btn = $(this);
-    const $menu = $btn.next('.lead-status-menu');
-
-    // sab band
-    $('.lead-status-menu').removeClass('show');
-
-    // body me append
-    $('body').append($menu);
-
-    const rect = this.getBoundingClientRect();
-
-    $menu.css({
-        position: 'absolute',
-        top: rect.bottom + window.scrollY + 6 + 'px',
-        left: rect.left + window.scrollX + 'px'
-    });
-
-    $menu.addClass('show');
-});
-
-// dropdown ke andar click pe band na ho
-$(document).on('click', '.lead-status-menu', function (e) {
-    e.stopPropagation();
-});
-
-// bahar click → band
-$(document).on('click', function () {
-    $('.lead-status-menu').removeClass('show');
-});
-</script>
 
 @endsection
